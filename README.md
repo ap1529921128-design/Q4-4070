@@ -1,8 +1,8 @@
-# Q4-4070 v1.0.0
+# Q4-4070 v1.0.1
 
 在 Windows x64 上用 12 GB 显存运行 Qwen4-35B-A3B，供中文问答、编程和本地 Agent 调用。实测平台为 RTX 4070、i5-12400F 和 64 GB 内存。Rust 管理模型加载、显存预算、Qwen 对话模板、DFlash2 验证和回滚、工具调用、前缀复用和 HTTP 服务。模型计算使用 llama.cpp b13132 的 CUDA 动态库。
 
-[下载正式版源码](https://github.com/ap1529921128-design/Q4-4070/releases/latest) · [变更记录](CHANGELOG.md) · [实机记录](实机记录.md) · [开发与发版](CONTRIBUTING.md)
+[下载正式版源码](https://github.com/ap1529921128-design/Q4-4070/releases/latest) · [变更记录](CHANGELOG.md) · [实机记录](实机记录.md) · [开发与发版](CONTRIBUTING.md) · [MITNC-1.0 许可](#许可证)
 
 普通中文开发任务可以从「启动思考版」开始。批量代码补写和工具调用可选「启动极速版」。两者共用路线 A 的模型和草稿。已有 UD-Q4_K_XL 权重可直接走路线 B。
 
@@ -190,4 +190,12 @@ INT6 工具需要原版 UD-Q4_K_XL 首片，NVRTC 参数按本机 CUDA Toolkit �
 
 正式版本从 `v1.0.0` 开始。每次合入主分支的变更都在 [CHANGELOG.md](CHANGELOG.md) 中按版本和日期记录。评分结果写入 `engine_version`，升级后请使用新的结果文件。构建依赖由 [Cargo.lock](Cargo.lock) 固定。运行库、模型与 CUDA 组件由各自的上游发布。
 
-本项目原创部分的著作权归各贡献者所有。上游项目的许可与版权声明见 [第三方说明](THIRD_PARTY_NOTICES.md)。
+## 许可证
+
+自 v1.0.1 起，Q4-4070 的原创代码、脚本和文档采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)，著作权归各贡献者所有。这是一份[源码可用许可](https://github.com/the-shop/mitnc)。第 2 节将 Anthropic、其关联方以及条款列明的人员和系统排除在授权范围外。
+
+- 获得授权的个人和企业可以使用、修改、分发和销售本项目。复制全部或实质性部分时须保留版权声明、授权声明和第 2 节。
+- 再分发、再许可和衍生作品须继续遵守第 2 节。不得向被排除方转授、转让、出售或在知情的情况下提供本项目及其衍生成果。
+- 独立用户可为自身目的自行选择工具。Anthropic 及其关联方不会因此获得保留项目内容、用其训练或评估模型等权利。具体条件见 [LICENSE 第 2 节](LICENSE)。
+
+上游代码、第三方依赖、模型权重和运行库适用各自的许可。详见[第三方说明](THIRD_PARTY_NOTICES.md)。

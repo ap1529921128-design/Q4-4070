@@ -2,6 +2,12 @@
 
 每个版本对应一次独立合入，按新到旧排列。版本规则与验收步骤见 [开发与发版](CONTRIBUTING.md)。早期 0.1 和 0.2 的数据留在 [实机记录](实机记录.md)。
 
+## 1.0.1 - 2026-12-24
+
+- 本项目的原创代码、脚本和文档自本版起采用 [MIT + NO CLAUDE License（MITNC-1.0）](https://github.com/ap1529921128-design/Q4-4070/blob/v1.0.1/LICENSE)。符合条件的个人和企业可商用、修改和分发。Anthropic 及第 2 节定义的相关方被排除在授权范围外。
+- Cargo 的 `license-file` 指向根目录的 `LICENSE`。上游代码、依赖、权重和运行库适用[各自的许可](https://github.com/ap1529921128-design/Q4-4070/blob/v1.0.1/THIRD_PARTY_NOTICES.md)。
+- 本版兼容 v1.0.0 的启动脚本、命令行和 HTTP 接口。升级后运行评分工具时请使用新的结果文件。
+
 ## 1.0.0 - 2026-12-24
 
 首个公开源码版本，面向 Windows x64、RTX 4070 12 GB 和 Qwen4-35B-A3B。

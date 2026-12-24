@@ -1,10 +1,11 @@
 [package]
 name = "q4-4070"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "Windows local inference server for Qwen4 on 12 GB NVIDIA GPUs"
 repository = "https://github.com/ap1529921128-design/Q4-4070"
 readme = "README.md"
+license-file = "LICENSE"
 publish = false
 
 [dependencies]
