@@ -1,0 +1,62 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify release history
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          $checks = @('check')
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $checks += @('--tag', $env:GITHUB_REF_NAME)
+            git merge-base --is-ancestor HEAD origin/main
+            if ($LASTEXITCODE) { throw 'Release tags must refer to commits on main' }
+          } elseif ($env:BASE_SHA -and $env:BASE_SHA -notmatch '^0+$') {
+            $checks += @('--base', $env:BASE_SHA)
+          }
+          python -I -X utf8 tools/version.py @checks
+
+      - name: Install Rust MSVC
+        run: |
+          rustup toolchain install 1.96.0-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy
+          if ($LASTEXITCODE) { throw 'Rust installation failed' }
+          rustup override set 1.96.0-x86_64-pc-windows-msvc
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Check Rust warnings
+        run: cargo clippy --locked --release --all-targets -- -D warnings
+
+      - name: Run Rust regression tests
+        run: cargo test --locked --release
+
+      - name: Build and check the CLI without a GPU
+        run: |
+          .\build.ps1
+          python -I -X utf8 tools/version.py check --exe .\q4-4070.exe
+
+      - name: Check Python tools
+        run: python -I -X utf8 -m compileall -q tools
